@@ -7,6 +7,9 @@ const hostUrl = preview ? 'http://localhost:4173' : 'http://localhost:5173';
 
 export default defineConfig({
   testDir: './e2e',
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL: hostUrl },
   projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
   webServer: [
