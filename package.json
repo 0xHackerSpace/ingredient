@@ -1,0 +1,40 @@
+{
+  "name": "ingredient",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Template for building components exposed through Module Federation",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n host,example -c blue,green \"npm:dev:host\" \"npm:dev:example\"",
+    "dev:host": "npm run dev --workspace=apps/host",
+    "dev:example": "npm run dev --workspace=apps/component-template",
+    "build": "npm run build --workspace=apps/component-template && npm run build --workspace=apps/host",
+    "preview": "concurrently -k -n host,example -c blue,green \"npm:preview:host\" \"npm:preview:example\"",
+    "preview:host": "npm run preview --workspace=apps/host",
+    "preview:example": "npm run preview --workspace=apps/component-template",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "playwright test",
+    "test:e2e:preview": "E2E_TARGET=preview playwright test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.63.0",
+    "concurrently": "^10.0.5",
+    "eslint": "^10.11.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.12.0",
+    "prettier": "^3.9.8",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.70.1"
+  }
+}
